@@ -9,8 +9,8 @@ import {
 } from "./web-appearance.js";
 
 describe("web appearance persistence", () => {
-  it("defines only the four supported appearances and the versioned local key", () => {
-    expect(WEB_APPEARANCES).toEqual(["moon", "silver", "champagne", "porcelain"]);
+  it("defines only the five supported appearances and the versioned local key", () => {
+    expect(WEB_APPEARANCES).toEqual(["moon", "silver", "champagne", "porcelain", "obsidian"]);
     expect(DEFAULT_WEB_APPEARANCE).toBe("silver");
     expect(WEB_APPEARANCE_STORAGE_KEY).toBe("huayi.web.appearance.v1");
   });

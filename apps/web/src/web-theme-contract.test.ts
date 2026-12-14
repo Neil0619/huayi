@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 
 const styles = readFileSync("apps/web/src/styles.css", "utf8");
 
-const appearances = ["moon", "silver", "champagne", "porcelain"] as const;
+const appearances = ["moon", "silver", "champagne", "porcelain", "obsidian"] as const;
 const semanticTokens = [
   "surface-canvas-solid",
   "surface-canvas",
@@ -16,9 +16,11 @@ const semanticTokens = [
   "surface-inner",
   "surface-input",
   "surface-hover",
+  "surface-danger",
   "text-primary",
   "text-secondary",
   "text-muted",
+  "text-danger",
   "text-on-action",
   "accent",
   "accent-soft",
@@ -28,6 +30,14 @@ const semanticTokens = [
   "border-inner",
   "border-strong",
   "focus-ring",
+  "pos-fill",
+  "pos-text",
+  "highlight-fill",
+  "highlight-border",
+  "highlight-text",
+  "upgrade-fill",
+  "upgrade-border",
+  "upgrade-text",
   "shadow-glass",
   "shadow-control",
 ] as const;
@@ -61,14 +71,15 @@ describe("Web appearance theme contract", () => {
     }
   });
 
-  it("locks the approved C and G reverse colors", () => {
-    expect(customProperties(themeBlock("moon")).get("--action")).toBe("#29394b");
-    expect(customProperties(themeBlock("silver")).get("--action")).toBe("#24282d");
+  it("locks the approved celadon moon, pure silver, and obsidian night action colors", () => {
+    expect(customProperties(themeBlock("moon")).get("--action")).toBe("#1f4738");
+    expect(customProperties(themeBlock("silver")).get("--action")).toBe("#181d25");
+    expect(customProperties(themeBlock("obsidian")).get("--action")).toBe("#7da6ff");
   });
 
   it("keeps silver as the pre-mount and CSS fallback appearance", () => {
-    expect(styles).toContain("/* Default appearance: silver / 流银镜白 */");
-    expect(styles).toMatch(/:root\s*\{[\s\S]*?--action:\s*#24282d;/u);
+    expect(styles).toContain("/* Default appearance: silver / 素白凝光 */");
+    expect(styles).toMatch(/:root\s*\{[\s\S]*?--action:\s*#181d25;/u);
   });
 
   it("provides readable solid and forced-color glass fallbacks", () => {

@@ -6,10 +6,11 @@ const webOrigin = "https://web.huayi.invalid";
 const storageKey = "huayi.web.appearance.v1";
 
 const appearances = [
-  { action: "#29394b", label: "去青月白", value: "moon" },
-  { action: "#24282d", label: "流银镜白", value: "silver" },
+  { action: "#1f4738", label: "竹青松烟", value: "moon" },
+  { action: "#181d25", label: "素白凝光", value: "silver" },
   { action: "#503c31", label: "香槟晨霜", value: "champagne" },
   { action: "#304477", label: "霁蓝瓷光", value: "porcelain" },
+  { action: "#7da6ff", label: "玄墨夜光", value: "obsidian" },
 ] as const;
 
 const viewports = [
@@ -154,7 +155,7 @@ test("the production selector persists keyboard changes without changing practic
   await expect(startDialogue).toBeEnabled();
 
   await page.locator(".appearance-menu > summary").click();
-  const silver = page.getByRole("radio", { name: "流银镜白" });
+  const silver = page.getByRole("radio", { name: "素白凝光" });
   await silver.focus();
   await silver.press("ArrowRight");
   await expect(page.getByRole("radio", { name: "香槟晨霜" })).toBeChecked();

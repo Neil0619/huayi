@@ -161,7 +161,8 @@
 
 .word-contexts {
   display: grid;
-  padding: 0;
+  padding: 0 0 0 var(--space-4);
+  border-left: 2px solid var(--highlight-border);
   list-style: none;
   gap: var(--space-3);
 }

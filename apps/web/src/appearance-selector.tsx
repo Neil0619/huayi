@@ -4,9 +4,10 @@ import { WEB_APPEARANCES, type WebAppearance } from "./web-appearance.js";
 
 export const appearanceLabels: Readonly<Record<WebAppearance, string>> = {
   champagne: "香槟晨霜",
-  moon: "去青月白",
+  moon: "竹青松烟",
+  obsidian: "玄墨夜光",
   porcelain: "霁蓝瓷光",
-  silver: "流银镜白",
+  silver: "素白凝光",
 };
 
 function keyboardDestination(key: string, currentIndex: number): number | undefined {

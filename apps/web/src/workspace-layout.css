@@ -41,12 +41,24 @@ body:has(.acceptance-environment-notice) .app-shell > .topbar {
   backdrop-filter: none;
 }
 .topbar .sidebar {
-  padding: 0;
-  gap: 0;
+  padding: var(--space-1);
+  gap: var(--space-1);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-pill);
+  background: var(--surface-inner);
 }
 .topbar .sidebar a {
-  min-height: 40px;
-  padding: var(--space-2) var(--space-3);
+  min-height: 38px;
+  padding: var(--space-1) var(--space-4);
+  border-radius: var(--radius-pill);
+}
+.topbar .sidebar a[aria-current="page"] {
+  border-color: transparent;
+  color: var(--button-text);
+  background: var(--action-primary);
+}
+.topbar .sidebar a[aria-current="page"] span {
+  color: var(--button-text);
 }
 .topbar .sidebar a span {
   font-size: 14px;

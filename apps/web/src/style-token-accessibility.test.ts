@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const styles = readFileSync("apps/web/src/styles.css", "utf8");
-const appearances = ["moon", "silver", "champagne", "porcelain"] as const;
+const appearances = ["moon", "silver", "champagne", "porcelain", "obsidian"] as const;
 type Appearance = (typeof appearances)[number];
 
 interface Color {
@@ -116,26 +116,26 @@ function contrast(first: Color, second: Color): number {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-const lightSurfaces = [
+const themeSurfaces = [
   "surface-canvas-solid",
   "surface-input",
   "surface-inner",
   "surface-hover",
-  "danger-surface",
+  "surface-danger",
 ] as const;
 
 describe("Web semantic color accessibility", () => {
-  it("keeps normal text tokens at WCAG AA contrast on every light surface", () => {
+  it("keeps normal text tokens at WCAG AA contrast on every theme surface", () => {
     for (const appearance of appearances) {
       for (const foreground of [
         "text-primary",
         "text-secondary",
         "text-muted",
-        "danger-text",
+        "text-danger",
         "action",
         "action-hover",
       ] as const) {
-        for (const background of lightSurfaces) {
+        for (const background of themeSurfaces) {
           expect(
             contrast(opaqueToken(appearance, foreground), opaqueToken(appearance, background)),
             `${appearance}: ${foreground} on ${background}`,
@@ -149,9 +149,9 @@ describe("Web semantic color accessibility", () => {
     }
   });
 
-  it("keeps the focus ring distinguishable from every light surface", () => {
+  it("keeps the focus ring distinguishable from every theme surface", () => {
     for (const appearance of appearances) {
-      for (const background of lightSurfaces) {
+      for (const background of themeSurfaces) {
         expect(
           contrast(opaqueToken(appearance, "focus-ring"), opaqueToken(appearance, background)),
           `${appearance}: focus-ring on ${background}`,

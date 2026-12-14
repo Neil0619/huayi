@@ -331,6 +331,16 @@
   backdrop-filter: blur(var(--glass-blur)) saturate(118%);
 }
 
+.practice-prompt {
+  border-left: 3px solid var(--highlight-border);
+}
+
+.practice-feedback,
+.dialogue-feedback article {
+  border-color: var(--upgrade-border);
+  background: var(--upgrade-fill);
+}
+
 .practice-queue article {
   display: grid;
   align-content: start;

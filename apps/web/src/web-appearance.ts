@@ -1,4 +1,4 @@
-export const WEB_APPEARANCES = ["moon", "silver", "champagne", "porcelain"] as const;
+export const WEB_APPEARANCES = ["moon", "silver", "champagne", "porcelain", "obsidian"] as const;
 
 export type WebAppearance = (typeof WEB_APPEARANCES)[number];
 
