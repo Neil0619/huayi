@@ -101,16 +101,39 @@ test("approved appearances keep one production layout across responsive viewport
         const root = getComputedStyle(document.documentElement);
         const heading = document.querySelector(".page-heading");
         const panel = document.querySelector(".practice-main-panel");
-        if (heading === null || panel === null) throw new Error("Practice layout is incomplete.");
+        const topbar = document.querySelector(".app-shell > .topbar");
+        const navPill = document.querySelector(".topbar .sidebar");
+        const appearanceButton = document.querySelector(".topbar .appearance-menu > summary");
+        if (
+          heading === null ||
+          panel === null ||
+          topbar === null ||
+          navPill === null ||
+          appearanceButton === null
+        ) {
+          throw new Error("Practice layout is incomplete.");
+        }
+        const topbarBox = topbar.getBoundingClientRect();
+        const navBox = navPill.getBoundingClientRect();
         return {
           action: root.getPropertyValue("--action").trim(),
+          appearanceWidth: Math.round(appearanceButton.getBoundingClientRect().width),
+          centerOffset: Math.abs(
+            navBox.left + navBox.width / 2 - (topbarBox.left + topbarBox.width / 2),
+          ),
           headingWidth: Math.round(heading.getBoundingClientRect().width),
+          navWidth: Math.round(navBox.width),
           overflow: document.documentElement.scrollWidth - window.innerWidth,
           panelWidth: Math.round(panel.getBoundingClientRect().width),
         };
       });
 
       expect(contract.action).toBe(appearance.action);
+      expect(contract.appearanceWidth).toBeLessThanOrEqual(48);
+      if (viewport.width >= 1024) {
+        expect(contract.centerOffset).toBeLessThanOrEqual(2);
+        expect(contract.navWidth).toBeLessThanOrEqual(460);
+      }
       expect(contract.overflow).toBeLessThanOrEqual(0);
       expect(contract.headingWidth).toBeGreaterThan(0);
       expect(contract.panelWidth).toBeGreaterThanOrEqual(

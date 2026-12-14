@@ -78,10 +78,12 @@ export function WorkspaceShell(props: WorkspaceShellProps) {
         跳到主要内容
       </a>
       <header className="topbar">
-        <span aria-hidden="true" className="brand-mark" />
-        <div className="brand-lockup">
-          <strong>语见</strong>
-          <span>Seen &amp; Said</span>
+        <div className="topbar-brand">
+          <span aria-hidden="true" className="brand-mark" />
+          <div className="brand-lockup">
+            <strong>语见</strong>
+            <span>Seen &amp; Said</span>
+          </div>
         </div>
         {props.access === "full" && (
           <details

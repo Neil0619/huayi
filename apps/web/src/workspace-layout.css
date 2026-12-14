@@ -2,7 +2,9 @@
   position: sticky;
   z-index: 25;
   top: 0;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
   width: min(var(--workspace-max), calc(100% - var(--space-12)));
   min-height: var(--workspace-topbar-height);
   margin: 0 auto;
@@ -13,6 +15,13 @@
 body:has(.acceptance-environment-notice) .app-shell > .topbar {
   top: var(--acceptance-notice-height);
 }
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  justify-self: start;
+  min-width: 0;
+}
 .topbar .brand-mark {
   flex-shrink: 0;
   width: 36px;
@@ -22,7 +31,6 @@ body:has(.acceptance-environment-notice) .app-shell > .topbar {
   flex-shrink: 0;
 }
 .workspace-appearance {
-  margin-left: auto;
   flex-shrink: 0;
 }
 .app-shell .topbar .brand-lockup > span {
@@ -30,10 +38,12 @@ body:has(.acceptance-environment-notice) .app-shell > .topbar {
 }
 .app-shell .topbar .workspace-navigation {
   position: static;
+  grid-column: 2;
+  justify-self: center;
   min-width: 0;
-  width: auto;
+  width: fit-content;
   min-height: 44px;
-  flex: 1;
+  flex: none;
   border: 0;
   margin: 0;
   background: transparent;
@@ -41,6 +51,7 @@ body:has(.acceptance-environment-notice) .app-shell > .topbar {
   backdrop-filter: none;
 }
 .topbar .sidebar {
+  width: fit-content;
   padding: var(--space-1);
   gap: var(--space-1);
   border: 1px solid var(--border-default);
@@ -70,13 +81,35 @@ body:has(.acceptance-environment-notice) .app-shell > .topbar {
   top: auto;
   right: auto;
   flex-shrink: 0;
-  margin-left: auto;
 }
 .topbar .appearance-menu > summary {
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
   font-size: 14px;
   box-shadow: none;
   /* The topbar is opaque; a redundant backdrop layer makes text repaint inconsistently. */
   backdrop-filter: none;
+}
+.topbar .appearance-menu > summary::after {
+  display: none;
+}
+.topbar .appearance-menu > summary .appearance-trigger-icon {
+  margin-right: 0;
+  color: var(--text-primary);
+}
+.topbar .appearance-menu > summary .appearance-trigger-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .app-shell > main {
   width: min(var(--workspace-max), calc(100% - var(--space-12)));
@@ -268,15 +301,8 @@ body:has(.acceptance-environment-notice) .account-settings-disclosure {
   .topbar .brand-lockup > span {
     display: none;
   }
-  .topbar .appearance-menu > summary {
-    font-size: 0;
-  }
-  .topbar .appearance-menu > summary::before {
-    content: "外观";
-    font-size: 14px;
-  }
   .topbar .sidebar a {
-    padding-inline: var(--space-2);
+    padding-inline: var(--space-3);
   }
 }
 @media (max-width: 48rem) {
@@ -284,6 +310,7 @@ body:has(.acceptance-environment-notice) .account-settings-disclosure {
     grid-template-columns: 1fr;
   }
   .app-shell > .topbar {
+    display: flex;
     flex-wrap: wrap;
     width: 100%;
     padding: var(--space-3) var(--space-4);
@@ -294,6 +321,7 @@ body:has(.acceptance-environment-notice) .account-settings-disclosure {
   }
   .app-shell .topbar .workspace-navigation {
     flex: 0 0 100%;
+    width: 100%;
     order: 3;
   }
   .topbar .workspace-navigation > summary {
@@ -302,6 +330,7 @@ body:has(.acceptance-environment-notice) .account-settings-disclosure {
     font-size: 14px;
   }
   .topbar .sidebar {
+    width: 100%;
     align-items: stretch;
   }
   .topbar .appearance-selector {

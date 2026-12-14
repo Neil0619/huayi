@@ -1,9 +1,11 @@
 .workspace-header-actions {
   display: flex;
+  grid-column: 3;
+  justify-self: end;
   align-items: center;
   gap: var(--space-2);
   min-width: 0;
-  margin-left: auto;
+  margin-left: 0;
 }
 .workspace-account {
   position: relative;
@@ -138,12 +140,10 @@
   .workspace-header-actions {
     flex: 1;
     justify-content: flex-end;
+    margin-left: auto;
   }
   .workspace-account-trigger {
     max-width: 160px;
-  }
-  .workspace-header-actions .appearance-menu > summary {
-    padding-inline: var(--space-3);
   }
   .workspace-header-actions .appearance-selector {
     position: fixed;

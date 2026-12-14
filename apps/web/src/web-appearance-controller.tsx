@@ -54,6 +54,7 @@ export function WebAppearanceController({ children }: { readonly children: React
     [storage],
   );
 
+  const summaryLabel = `外观 · ${appearanceLabels[appearance]}`;
   const menu = (
     <details
       className="appearance-menu"
@@ -63,7 +64,22 @@ export function WebAppearanceController({ children }: { readonly children: React
         event.currentTarget.querySelector("summary")?.focus();
       }}
     >
-      <summary>外观 · {appearanceLabels[appearance]}</summary>
+      <summary aria-label={summaryLabel} title={summaryLabel}>
+        <svg aria-hidden="true" className="appearance-trigger-icon" viewBox="0 0 24 24">
+          <path
+            d="M12 3a9 9 0 0 0 0 18h1.5a2.5 2.5 0 0 0 0-5H12a2 2 0 0 1-2-2 2 2 0 0 1 2-2h4a5 5 0 0 0 5-5c0-2.5-4-4-9-4Z"
+            fill="none"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="1.8"
+          />
+          <circle cx="8" cy="10" fill="currentColor" r="1.15" />
+          <circle cx="11.5" cy="7.5" fill="currentColor" r="1.15" />
+          <circle cx="15.5" cy="9.5" fill="currentColor" r="1.15" />
+        </svg>
+        <span className="appearance-trigger-label">{summaryLabel}</span>
+      </summary>
       <AppearanceSelector onChange={selectAppearance} value={appearance} />
     </details>
   );
