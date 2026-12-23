@@ -67,3 +67,33 @@ it("aborts a stalled provider reader promptly", async () => {
   controller.abort();
   await expect(pending).rejects.toMatchObject({ code: "model_timeout" });
 });
+
+it.each([0, 3])(
+  "completes a word preview without double counting %i safety tokens",
+  async (safetyTokens) => {
+    const onDelta = vi.fn();
+    const response = new Response(
+      chunk("Invesco") +
+        chunk("", {
+          choices: [{ index: 0, delta: {}, finish_reason: "stop" }],
+          usage: {
+            prompt_tokens: 10,
+            prompt_cache_hit_tokens: 4,
+            prompt_cache_miss_tokens: 6,
+            completion_tokens: 20,
+            total_tokens: 30,
+            prompt_tokens_details: { cached_tokens: 4 },
+            completion_tokens_details: { reasoning_tokens: 0, safety_tokens: safetyTokens },
+          },
+        }) +
+        "data: [DONE]\r\n\r\n",
+    );
+    await expect(
+      readDeepSeekStream(response, new AbortController().signal, onDelta),
+    ).resolves.toEqual({
+      content: "Invesco",
+      usage: { cachedInputTokens: 4, inputTokens: 10, outputTokens: 20 },
+    });
+    expect(onDelta).toHaveBeenCalledWith("Invesco");
+  },
+);

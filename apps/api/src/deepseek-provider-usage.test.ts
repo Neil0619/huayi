@@ -95,12 +95,15 @@ describe("DeepSeek provider usage compatibility", () => {
   });
 
   it.each([
+    { completion_tokens_details: { safety_tokens: 31 } },
+    { completion_tokens_details: { safety_tokens: -1 } },
+    { completion_tokens_details: { safety_tokens: 0, unexpected: 1 } },
     { prompt_tokens_details: { cached_tokens: -1 } },
     { prompt_tokens_details: { cached_tokens: 101 } },
     { prompt_tokens_details: { cached_tokens: 39 } },
     { prompt_tokens_details: { cached_tokens: 40, unexpected: 1 } },
     { prompt_cache_miss_tokens: 61 },
-  ])("rejects inconsistent or unknown cache usage: %j", async (overrides) => {
+  ])("rejects inconsistent or unknown usage: %j", async (overrides) => {
     await expect(
       parseDeepSeekAnalysisResponse(response({}, overrides), new AbortController().signal),
     ).rejects.toMatchObject({ code: "model_response_invalid" });

@@ -5,6 +5,7 @@ export const providerUsageSchema = z
     completion_tokens: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER),
     completion_tokens_details: z
       .strictObject({
+        safety_tokens: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).optional(),
         reasoning_tokens: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).optional(),
       })
       .optional(),
@@ -25,6 +26,10 @@ export const providerUsageSchema = z
   })
   .superRefine((usage, context) => {
     const cached = usage.prompt_cache_hit_tokens ?? usage.prompt_tokens_details?.cached_tokens;
+    // Safety review tokens are already included in the completion total.
+    if ((usage.completion_tokens_details?.safety_tokens ?? 0) > usage.completion_tokens) {
+      context.addIssue({ code: z.ZodIssueCode.custom, message: "Invalid safety token count." });
+    }
     if ((cached ?? 0) > usage.prompt_tokens) {
       context.addIssue({
         code: z.ZodIssueCode.custom,
